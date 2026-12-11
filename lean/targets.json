@@ -24,6 +24,30 @@
           "value": "确定在初态对角且非最大混合的量子比特情形中，无偏测量的必要性是否可以去掉关于浴的附加条件。两阶一致性和实际时间依赖均针对同一个固定的制备测量协议。"
         }
       },
+      "review": {
+        "boundary_cases": "The diagonal weight includes the pure endpoints. The midpoint belongs to a separate preparation case. Continuity extends the ordered laws to the coincident-time boundaries. The joint law for compatible measurements is constant.",
+        "correspondence": {
+          "conclusion": "All four squared overlaps of the two bases equal one half. The formal proposition tests exactly the necessity direction.",
+          "correspondence": "The unitary matrix stores measurement columns. Stone’s theorem models bath evolution by strongly continuous groups. Purified Lüders branches give the two squared-norm formulas, and the one-time law is constant.",
+          "definitions": "Equations Two and Three give the retained-bath Lüders laws and consistency. Equations Twenty-One through Twenty-Six specify the two bath generators, bases, unbiasedness, and diagonal input.",
+          "hypotheses": "A common protocol uses arbitrary self-adjoint bath blocks, a product preparation with diagonal non-maximally-mixed system state, and a fixed measurement. Its two-law marginals hold for all time pairs and a fixed outcome pair has unequal joint probabilities at two time pairs.",
+          "reviewer": "site-review-Ugc3jbnjRw6pnKDTBasqyrBDM0WueWOfTcAB7WUi4QI",
+          "scope": "This is the qubit open subquestion grounded in pages eight and nine. The general finite-dimensional conjecture has a separate primary-source location in subsection Two on page eleven.",
+          "source_statement": "Section Three, subsection One asks after Proposition Three dot One whether there are further two-classical qubit protocols. The summary after Proposition Three dot Two identifies the genuinely time-dependent, non-maximally-mixed necessity subquestion."
+        },
+        "dependencies": "Reading uses Stone’s theorem, purification and the partial trace, unitarity of change of basis, and expansion of rank-one projections. The Lean statement imports Mathlib.",
+        "domains": "The outcome and dephasing labels each have two elements. Times are real and the protocol fixes one initial time. The complete complex Hilbert bath can be infinite-dimensional.",
+        "evidence": {
+          "audit_sha256": "d299d5efa88f086ed62ae146a937ca9ff6c9096966a1037a72e0534e94a400be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d7b75a7f46850491db2d23404480fe7e2c764922a31552b43bae808bf075a30"
+        },
+        "nonvacuity": "A scalar bath with generators zero and one, a pure diagonal system input, and the Hadamard basis has uniform marginals and different zero-zero joint probabilities at waiting times of one half period and one full period.",
+        "preparer": "site-publication-96b3f771ab33ba9e58a957d8000027eac1a0c054",
+        "reviewer": "site-review-Ugc3jbnjRw6pnKDTBasqyrBDM0WueWOfTcAB7WUi4QI",
+        "source_sha256": "997d89ef87f2821a2711839bd499b2c48c4a9eff8f1d4f5aad3fe4b4d288cb72",
+        "target_digest": "c892de30b1e39917c2e798a0538cb9ab1bcdf86789dfb01c1119fb7247261745"
+      },
       "source": {
         "authors": [
           "Davide Lonigro",
@@ -35,7 +59,7 @@
         "revision": "96b3f771ab33ba9e58a957d8000027eac1a0c054",
         "sha256": "997d89ef87f2821a2711839bd499b2c48c4a9eff8f1d4f5aad3fe4b4d288cb72"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c892de30b1e39917c2e798a0538cb9ab1bcdf86789dfb01c1119fb7247261745"
     }
   }
