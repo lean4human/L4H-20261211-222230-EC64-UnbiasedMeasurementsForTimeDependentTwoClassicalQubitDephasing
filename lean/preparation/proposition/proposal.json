@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a qubit with dephasing basis $(e_0,e_1)$ and initial state $\\rho=\\operatorname{diag}(p,1-p)$, where $0\\le p\\le 1$ and $p\\ne 1/2$. Fix any initial time $t_0$.",
+      "id": "diagonal-preparation",
+      "lean_fragment": "    ‖bath‖ = 1 → 0 ≤ p → p ≤ 1 → p ≠ 1 / 2 →\n    let weight (j : Fin 2) : ℝ := if j = 0 then p else 1 - p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bath starts in any density operator $\\sigma$ on a complex Hilbert space, which may be infinite-dimensional, and the initial joint state is $\\rho\\otimes\\sigma$. The time-independent Hamiltonian is $H=\\sum_{j=0}^1 |e_j\\rangle\\langle e_j|\\otimes H_j$ for arbitrary self-adjoint bath operators $H_0,H_1$.",
+      "id": "bath-and-evolution",
+      "lean_fragment": "  ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]\n    (U : Fin 2 → ℝ → E ≃ₗᵢ[ℂ] E) (bath : E)\n    (V : Matrix.unitaryGroup (Fin 2) ℂ) (p t₀ : ℝ),\n    (∀ (j : Fin 2) (v : E), U j 0 v = v) →\n    (∀ (j : Fin 2) (s t : ℝ) (v : E), U j (s + t) v = U j s (U j t v)) →\n    (∀ (j : Fin 2) (v : E), Continuous (fun t : ℝ => U j t v)) →\n    ‖bath‖ = 1 → 0 ≤ p → p ≤ 1 → p ≠ 1 / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each measurement use the same rank-one Lüders measurement in an orthonormal basis $(m_0,m_1)$.",
+      "id": "fixed-measurement",
+      "lean_fragment": "    (V : Matrix.unitaryGroup (Fin 2) ℂ) (p t₀ : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Q_x=|m_x\\rangle\\langle m_x|\\otimes I_B$, $\\mathcal L_x(X)=Q_xXQ_x$, and $\\mathcal U_u(X)=e^{-iuH}Xe^{iuH}$. The bath is retained between measurements. The probabilities are\n$$\n\\begin{aligned}\nP_1(x,t)&=\\operatorname{Tr}\\bigl[\\mathcal L_x\\mathcal U_{t-t_0}(\\rho\\otimes\\sigma)\\bigr],\\\\\nP_2(y,t_2;x,t_1)&=\\operatorname{Tr}\\bigl[\\mathcal L_y\\mathcal U_{t_2-t_1}\\mathcal L_x\\mathcal U_{t_1-t_0}(\\rho\\otimes\\sigma)\\bigr].\n\\end{aligned}\n$$",
+      "id": "joint-probabilities",
+      "lean_fragment": "    let weight (j : Fin 2) : ℝ := if j = 0 then p else 1 - p\n    let oneTime (x : Fin 2) : ℝ :=\n      ∑ j : Fin 2, weight j * Complex.normSq (V.val j x)\n    let twoTime (y : Fin 2) (t₂ : ℝ) (x : Fin 2) (t₁ : ℝ) : ℝ :=\n      ∑ j : Fin 2, weight j * Complex.normSq (V.val j x) *\n        ‖∑ k : Fin 2, (star (V.val k y) * V.val k x) •\n          (U k (t₂ - t₁) (U j (t₁ - t₀) bath))‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $t_0\\le t_1\\le t_2$, two-classicality means\n$$\n\\sum_x P_1(x,t_1)=1,\\qquad\n\\sum_x P_2(y,t_2;x,t_1)=P_1(y,t_2)\\ \\text{for every } y,\\qquad\n\\sum_y P_2(y,t_2;x,t_1)=P_1(x,t_1)\\ \\text{for every } x.\n$$\nAll outcome sums run over $\\{0,1\\}$. The bath blocks and bath state are unrestricted by Markovianity or commutativity.",
+      "id": "two-classicality",
+      "lean_fragment": "    (∀ t₁ t₂ : ℝ, t₀ ≤ t₁ → t₁ ≤ t₂ →\n      (∑ x : Fin 2, oneTime x) = 1 ∧\n      (∀ y : Fin 2, (∑ x : Fin 2, twoTime y t₂ x t₁) = oneTime y) ∧\n      (∀ x : Fin 2, (∑ y : Fin 2, twoTime y t₂ x t₁) = oneTime x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are fixed outcomes $x,y$ and two ordered time pairs $t_0\\le t_1\\le t_2$ and $t_0\\le s_1\\le s_2$ for which $P_2(y,t_2;x,t_1)\\ne P_2(y,s_2;x,s_1)$.",
+      "id": "genuine-time-dependence",
+      "lean_fragment": "    (∃ (t₁ t₂ s₁ s₂ : ℝ) (x y : Fin 2),\n      t₀ ≤ t₁ ∧ t₁ ≤ t₂ ∧ t₀ ≤ s₁ ∧ s₁ ≤ s₂ ∧\n      twoTime y t₂ x t₁ ≠ twoTime y s₂ x s₁) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the measurement basis be mutually unbiased with the dephasing basis, so that $|\\langle e_j,m_x\\rangle|^2=1/2$ for every $j,x\\in\\{0,1\\}$?",
+      "id": "unbiasedness-necessity",
+      "lean_fragment": "    ∀ j x : Fin 2, Complex.normSq (V.val j x) = 1 / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-96b3f771ab33ba9e58a957d8000027eac1a0c054",
+  "reading": {
+    "en": {
+      "contribution": "This formalization fixes one preparation and measurement protocol at a time. It keeps the bath between measurements and expresses both marginals and genuine variation of a fixed joint outcome probability. Its necessity question allows arbitrary self-adjoint bath generators.",
+      "credit": "Davide Lonigro and Dariusz Chruściński pose the qubit necessity question after Proposition Three dot One and derive the general marginal in Equation Twenty-Seven. Their next proposition and its summary give the time-dependent necessity under Markovianity or commuting bath dynamics.",
+      "motivation": "Repeated measurements of a dephasing qubit can have consistent two-measurement statistics that still depend on the measurement times. The question asks whether such consistency forces an unbiased basis for a diagonal preparation other than the maximally mixed state.",
+      "statement": "Consider a qubit with dephasing basis $(e_0,e_1)$ and initial state $\\rho=\\operatorname{diag}(p,1-p)$, where $0\\le p\\le 1$ and $p\\ne 1/2$. Fix any initial time $t_0$. The bath starts in any density operator $\\sigma$ on a complex Hilbert space, which may be infinite-dimensional, and the initial joint state is $\\rho\\otimes\\sigma$. The time-independent Hamiltonian is $H=\\sum_{j=0}^1 |e_j\\rangle\\langle e_j|\\otimes H_j$ for arbitrary self-adjoint bath operators $H_0,H_1$.\n\nAt each measurement use the same rank-one Lüders measurement in an orthonormal basis $(m_0,m_1)$. Let $P_1$ and $P_2$ be the joint-evolution probabilities specified below. Assume their laws are consistent through two measurements and that there are fixed outcomes $x,y$ and two ordered time pairs $t_0\\le t_1\\le t_2$ and $t_0\\le s_1\\le s_2$ for which $P_2(y,t_2;x,t_1)\\ne P_2(y,s_2;x,s_1)$. Must the measurement basis be mutually unbiased with the dephasing basis, so that $|\\langle e_j,m_x\\rangle|^2=1/2$ for every $j,x\\in\\{0,1\\}$?",
+      "title": "Does time-dependent two-classical qubit dephasing require an unbiased measurement?"
+    },
+    "zh": {
+      "contribution": "形式化逐个固定制备与测量协议，两次测量之间保留浴，并要求两个边缘等式及同一联合结果概率确实随时刻改变。必要性提问允许任意自伴浴生成元。",
+      "credit": "Davide Lonigro 与 Dariusz Chruściński 在命题三点一后提出量子比特的必要性问题，并在第二十七式给出一般边缘公式。其下一命题及随后的总结在马尔可夫性或浴动力学对易时给出时变情形的条件性必要性。",
+      "motivation": "对退相干量子比特重复测量时，统计可以在两阶内保持一致并随测量时刻改变。原问题询问，量子比特以非最大混合的对角态制备时，这种一致性是否要求无偏测量。",
+      "statement": "设量子比特的退相干基为 $(e_0,e_1)$，初态为 $\\rho=\\operatorname{diag}(p,1-p)$，其中 $0\\le p\\le 1$ 且 $p\\ne 1/2$。任取初始时刻 $t_0$。浴的初态是复 Hilbert 空间上的任意密度算子 $\\sigma$，浴空间可为无限维，联合初态为 $\\rho\\otimes\\sigma$。取任意自伴浴算子 $H_0,H_1$，联合哈密顿量为不随时间改变的 $H=\\sum_{j=0}^1 |e_j\\rangle\\langle e_j|\\otimes H_j$。\n\n每次均在同一正交归一基 $(m_0,m_1)$ 中进行秩一 Lüders 测量。令 $P_1$ 和 $P_2$ 为下文定义的联合演化概率。假设统计在两次测量以内满足一致性，并且存在固定结果 $x,y$ 及两组有序时刻 $t_0\\le t_1\\le t_2$ 和 $t_0\\le s_1\\le s_2$，使 $P_2(y,t_2;x,t_1)\\ne P_2(y,s_2;x,s_1)$。测量基与退相干基是否必然互为无偏基，即对每个 $j,x\\in\\{0,1\\}$ 均有 $|\\langle e_j,m_x\\rangle|^2=1/2$？",
+      "title": "真实时变的量子比特两阶经典退相干是否要求无偏测量？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222230-EC64-UnbiasedMeasurementsForTimeDependentTwoClassicalQubitDephasing",
+  "review_scope": {
+    "boundary_cases": "The diagonal weight includes the pure endpoints. The midpoint belongs to a separate preparation case. Continuity extends the ordered laws to the coincident-time boundaries. The joint law for compatible measurements is constant.",
+    "correspondence": {
+      "conclusion": "All four squared overlaps of the two bases equal one half. The formal proposition tests exactly the necessity direction.",
+      "correspondence": "The unitary matrix stores measurement columns. Stone’s theorem models bath evolution by strongly continuous groups. Purified Lüders branches give the two squared-norm formulas, and the one-time law is constant.",
+      "definitions": "Equations Two and Three give the retained-bath Lüders laws and consistency. Equations Twenty-One through Twenty-Six specify the two bath generators, bases, unbiasedness, and diagonal input.",
+      "hypotheses": "A common protocol uses arbitrary self-adjoint bath blocks, a product preparation with diagonal non-maximally-mixed system state, and a fixed measurement. Its two-law marginals hold for all time pairs and a fixed outcome pair has unequal joint probabilities at two time pairs.",
+      "reviewer": "site-review-Ugc3jbnjRw6pnKDTBasqyrBDM0WueWOfTcAB7WUi4QI",
+      "scope": "This is the qubit open subquestion grounded in pages eight and nine. The general finite-dimensional conjecture has a separate primary-source location in subsection Two on page eleven.",
+      "source_statement": "Section Three, subsection One asks after Proposition Three dot One whether there are further two-classical qubit protocols. The summary after Proposition Three dot Two identifies the genuinely time-dependent, non-maximally-mixed necessity subquestion."
+    },
+    "dependencies": "Reading uses Stone’s theorem, purification and the partial trace, unitarity of change of basis, and expansion of rank-one projections. The Lean statement imports Mathlib.",
+    "domains": "The outcome and dephasing labels each have two elements. Times are real and the protocol fixes one initial time. The complete complex Hilbert bath can be infinite-dimensional.",
+    "nonvacuity": "A scalar bath with generators zero and one, a pure diagonal system input, and the Hadamard basis has uniform marginals and different zero-zero joint probabilities at waiting times of one half period and one full period.",
+    "preparer": "site-publication-96b3f771ab33ba9e58a957d8000027eac1a0c054",
+    "reviewer": "site-review-Ugc3jbnjRw6pnKDTBasqyrBDM0WueWOfTcAB7WUi4QI",
+    "source_sha256": "997d89ef87f2821a2711839bd499b2c48c4a9eff8f1d4f5aad3fe4b4d288cb72",
+    "target_digest": "c892de30b1e39917c2e798a0538cb9ab1bcdf86789dfb01c1119fb7247261745"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Davide Lonigro",
+      "Dariusz Chruściński"
+    ],
+    "locator": "Section Three, subsection One, page eight, the question after Proposition Three dot One, read with Equation Twenty-Seven and the time-dependent summary after Proposition Three dot Two on page nine. 第三节第一小节第八页，命题三点一后的提问，结合第二十七式及第九页命题三点二后关于真实时变情形的总结。",
+    "path": "README.md",
+    "prior_credit": "Lonigro and Chruściński pose the necessity question and derive the general marginal formula. Their Proposition Three dot Two gives the conditional necessity for genuinely time-dependent laws in the Markovian or commuting case. 原作者提出必要性问题并给出一般边缘公式。命题三点二在马尔可夫性或浴块对易条件下给出真实时变情形的必要性。",
+    "revision": "96b3f771ab33ba9e58a957d8000027eac1a0c054",
+    "sha256": "997d89ef87f2821a2711839bd499b2c48c4a9eff8f1d4f5aad3fe4b4d288cb72"
+  },
+  "source_digest": "997d89ef87f2821a2711839bd499b2c48c4a9eff8f1d4f5aad3fe4b4d288cb72",
+  "sources": {
+    "README.md": {
+      "sha256": "997d89ef87f2821a2711839bd499b2c48c4a9eff8f1d4f5aad3fe4b4d288cb72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]\n    (U : Fin 2 → ℝ → E ≃ₗᵢ[ℂ] E) (bath : E)\n    (V : Matrix.unitaryGroup (Fin 2) ℂ) (p t₀ : ℝ),\n    (∀ (j : Fin 2) (v : E), U j 0 v = v) →\n    (∀ (j : Fin 2) (s t : ℝ) (v : E), U j (s + t) v = U j s (U j t v)) →\n    (∀ (j : Fin 2) (v : E), Continuous (fun t : ℝ => U j t v)) →\n    ‖bath‖ = 1 → 0 ≤ p → p ≤ 1 → p ≠ 1 / 2 →\n    let weight (j : Fin 2) : ℝ := if j = 0 then p else 1 - p\n    let oneTime (x : Fin 2) : ℝ :=\n      ∑ j : Fin 2, weight j * Complex.normSq (V.val j x)\n    let twoTime (y : Fin 2) (t₂ : ℝ) (x : Fin 2) (t₁ : ℝ) : ℝ :=\n      ∑ j : Fin 2, weight j * Complex.normSq (V.val j x) *\n        ‖∑ k : Fin 2, (star (V.val k y) * V.val k x) •\n          (U k (t₂ - t₁) (U j (t₁ - t₀) bath))‖ ^ 2\n    (∀ t₁ t₂ : ℝ, t₀ ≤ t₁ → t₁ ≤ t₂ →\n      (∑ x : Fin 2, oneTime x) = 1 ∧\n      (∀ y : Fin 2, (∑ x : Fin 2, twoTime y t₂ x t₁) = oneTime y) ∧\n      (∀ x : Fin 2, (∑ y : Fin 2, twoTime y t₂ x t₁) = oneTime x)) →\n    (∃ (t₁ t₂ s₁ s₂ : ℝ) (x y : Fin 2),\n      t₀ ≤ t₁ ∧ t₁ ≤ t₂ ∧ t₀ ≤ s₁ ∧ s₁ ≤ s₂ ∧\n      twoTime y t₂ x t₁ ≠ twoTime y s₂ x s₁) →\n    ∀ j x : Fin 2, Complex.normSq (V.val j x) = 1 / 2\n",
+    "state": "preparing",
+    "target_digest": "c892de30b1e39917c2e798a0538cb9ab1bcdf86789dfb01c1119fb7247261745"
+  },
+  "target_id": "proposition"
+}

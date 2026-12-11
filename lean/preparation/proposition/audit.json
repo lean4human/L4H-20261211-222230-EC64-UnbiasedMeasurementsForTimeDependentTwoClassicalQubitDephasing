@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both pure-state endpoints are included. The maximally mixed midpoint is explicitly excluded by the named subquestion.",
+      "clause": "diagonal-preparation",
+      "conclusion": "These weights feed the initial mixture in both probability formulas and remain fixed across the two compared time pairs.",
+      "definitions": "Equation twenty-six is a diagonal density matrix with entries given by the two real weights in the target.",
+      "dependencies": "This clause uses the dephasing basis to identify the two projectors and the diagonal preparation with two scalar weights.",
+      "hypotheses": "Positivity and unit trace give exactly the closed weight interval. The page nine subquestion excludes its midpoint.",
+      "nonvacuity": "A pure dephasing-basis preparation is compatible with the variable two-time law in the scalar-bath Hadamard example.",
+      "quantifiers": "The protocol fixes an arbitrary initial time and an arbitrary real population in the closed unit interval outside its midpoint.",
+      "scope_and_credit": "The original authors introduce these weights in equation twenty-six and single out the maximally mixed case on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Hilbert space may be infinite-dimensional and the generators may be unbounded. Zero waiting time acts by the identity.",
+      "clause": "bath-and-evolution",
+      "conclusion": "The first waiting interval acts by the block indexed by the initial system component. The next waiting interval acts by the block in the measurement amplitude.",
+      "definitions": "Stone’s theorem identifies the two strongly continuous unitary groups with the two time-independent self-adjoint bath generators. A unit vector can purify the bath state.",
+      "dependencies": "Stone’s theorem gives the correspondence for each block. Tensoring each group with an ancillary identity and taking the partial trace preserves all measured probabilities.",
+      "hypotheses": "The initial system and bath form a product. The generator is fixed over time and the two bath groups are independent choices.",
+      "nonvacuity": "A one-dimensional bath with two distinct scalar generators meets all the group hypotheses and can yield variable two-time probabilities.",
+      "quantifiers": "The Hilbert space, its two real-parameter groups, and the unit vector vary universally. Each group law and continuity clause quantifies every test vector.",
+      "scope_and_credit": "The original paper sets the product state in section one and the self-adjoint blocks in equations nine and twenty-one. The formal presentation uses groups and purification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column phases preserve the rank-one projectors and squared overlaps. Compatible bases remain admissible inputs with constant joint laws.",
+      "clause": "fixed-measurement",
+      "conclusion": "The fixed matrix determines the preparation overlaps and the transition amplitudes, and the last line tests its squared overlaps.",
+      "definitions": "Each column gives the coordinates of one normalized measurement vector in the dephasing basis. The two columns are orthogonal.",
+      "dependencies": "The two-dimensional unitary matrix parametrizes the full set of orthonormal bases in equations twenty-two and twenty-three.",
+      "hypotheses": "Both measurements use the rank-one projectors of this same basis, tensored with the identity on the bath.",
+      "nonvacuity": "The Hadamard matrix supplies an admissible measurement with a variable law for distinct scalar bath generators.",
+      "quantifiers": "The unitary measurement matrix is universal and shared by every occurrence of a measurement in the protocol.",
+      "scope_and_credit": "Lonigro and Chruściński specify identical sharp measurements in section one and describe the full qubit basis family in section three, subsection one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero waiting times use the identity. Orthogonal columns give a zero transition for distinct outcomes when the measurements coincide.",
+      "clause": "joint-probabilities",
+      "conclusion": "The inner sum is the transition amplitude on the bath with conjugated final-basis coefficients. Its squared norm is averaged over the diagonal preparation weights.",
+      "definitions": "The projection trace for the first measurement reduces to a weighted squared overlap. The ordered two-update trace reduces to a weighted squared bath norm.",
+      "dependencies": "Expanding the rank-one projections and using a purified bath turns the trace of each branch into its squared vector norm. The first norm is one by unitarity.",
+      "hypotheses": "The initial state is a diagonal mixture and the two updates retain the same bath. Each group operator is norm preserving.",
+      "nonvacuity": "A scalar bath with relative phase evolving under two distinct generators can change the two-update trace even though the one-time trace stays fixed.",
+      "quantifiers": "The first law is defined for each outcome. The second is defined for the shared protocol, both outcome labels, and both measurement times.",
+      "scope_and_credit": "Equation two defines the ordered measurement law. Equation twenty-seven uses its first-measurement deletion marginal. The target encodes the same laws as finite sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strong continuity gives the boundary equalities by limits of strictly ordered pairs when coincident times are viewed as limits of separate measurements.",
+      "clause": "two-classicality",
+      "conclusion": "The three stated equations match the three conjuncts. Summing over the first outcome gives the one-time probability of the second outcome.",
+      "definitions": "The first equality gives normalization. The second marginal deletes the first measurement and the third deletes the second.",
+      "dependencies": "The one-time and two-time laws come from the same retained-bath Lüders protocol and use the same unitary measurement matrix.",
+      "hypotheses": "All sums range over the two outcome labels. Time independence of the one-time probability follows from the diagonal state and the unitary bath blocks.",
+      "nonvacuity": "In the scalar-bath Hadamard protocol the two marginals are each uniform while the entry for two zero outcomes varies.",
+      "quantifiers": "The condition holds for every ordered time pair at or after preparation, with each equality required for every surviving outcome.",
+      "scope_and_credit": "Equation three supplies the deletion rule. The definition immediately following it specifies that two-classicality includes both orders through two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a witness includes a coincident time, continuity preserves the strict difference under sufficiently small perturbations into the strictly ordered domain.",
+      "clause": "genuine-time-dependence",
+      "conclusion": "The inequalities are conjoined with a difference in the same table entry and enter as the second antecedent of the necessity implication.",
+      "definitions": "Genuine time dependence means an entry of the joint two-time probability table has different values at the two indicated pairs.",
+      "dependencies": "The witness uses the same twoTime definition in both terms, with strong continuity following from the bath groups and continuity of norms and finite sums.",
+      "hypotheses": "Each first time follows the same initial time and each second time follows its corresponding first time. The witness satisfies all four weak inequalities.",
+      "nonvacuity": "For a scalar bath, Hadamard measurement and pure preparation, the joint zero-zero probability is zero after a half period and one half after a full period.",
+      "quantifiers": "The witness consists of two ordered time pairs and one shared pair of outcome labels, all within one fixed preparation and measurement protocol.",
+      "scope_and_credit": "Equation twenty explains why compatible measurements give a constant law. The summary after Proposition Three dot Two isolates genuine time dependence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Compatible measurements belong to the domain and have constant statistics, so the time-dependence hypothesis rules out their laws.",
+      "clause": "unbiasedness-necessity",
+      "conclusion": "The questioned direction is necessity. Lean takes the two probability conditions as antecedents and concludes the required overlap equality.",
+      "definitions": "Mutual unbiasedness means that the absolute value squared of each of the four basis overlaps equals one half.",
+      "dependencies": "The last line uses the squared complex modulus of each entry of the fixed unitary matrix, independent of phase convention for the inner product.",
+      "hypotheses": "The diagonal preparation outside the maximally mixed case, universal two-classicality, and the actual time-dependence witness all remain in force.",
+      "nonvacuity": "The Hadamard protocol has the required overlaps and gives variable two-time probabilities with uniform marginals for suitable bath blocks.",
+      "quantifiers": "The conclusion quantifies every dephasing basis index and every measurement outcome of the arbitrary protocol satisfying the hypotheses.",
+      "scope_and_credit": "The page eight question and the page nine summary support this qubit subquestion. The paper proves the necessity under additional environmental hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d7b75a7f46850491db2d23404480fe7e2c764922a31552b43bae808bf075a30",
+  "repository": "lean4human/L4H-20261211-222230-EC64-UnbiasedMeasurementsForTimeDependentTwoClassicalQubitDephasing",
+  "reviewer_operation": "site-review-Ugc3jbnjRw6pnKDTBasqyrBDM0WueWOfTcAB7WUi4QI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript fixes the qubit necessity subquestion from the end of page eight and the summary on page nine. Its diagonal preparation, arbitrary bath blocks, probability definitions, two deletion marginals, time-pair quantifiers, and universal overlap conclusion all have corresponding Lean clauses. Equations Two, Three, Twenty-One through Twenty-Seven and Stone’s theorem with purification account for the trace-to-vector representation. The paper’s extra environmental assumptions pertain to its conditional answer.",
+  "source_digest": "997d89ef87f2821a2711839bd499b2c48c4a9eff8f1d4f5aad3fe4b4d288cb72",
+  "target_id": "proposition"
+}
